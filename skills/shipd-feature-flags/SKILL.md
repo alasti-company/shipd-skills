@@ -31,14 +31,16 @@ export default defineFlags({
 
 Merge into the existing config; do not replace other definitions. Generate types with the project's CLI runner (`shipd types gen`); do not hand-edit generated files. Respect configured output paths.
 
+Preserve the flag's existing targeting ownership unless the task calls for a change. An explicit [`targeting` block](https://docs.useshipd.com/reference/config#targeting-in-code) takes ownership of enabled state, ordered rules, and fallthrough in each environment it is pushed to. Entries in `targeting.environments` replace the entire block for the matching environment slug. Unlisted environments use the base block. Removing `targeting` and pushing returns control of that environment to the dashboard. A push without `targeting` preserves existing rules and enabled state and can replace the selected environment's fallthrough with `default`.
+
 Gate the behavior at the appropriate boundary, including backend work when needed. Hiding a button alone does not gate a backend change. Flags do not replace authorization. Reuse a long-lived SDK client; avoid constructing clients per render or request. Use the application's existing identity context so targeting is consistent. Keep management credentials and server SDK keys out of browser bundles; browser SDKs require client keys.
 
 Keep runtime fallback values consistent with the safe control behavior. SDK evaluation is local against a snapshot; a network failure can retain the last snapshot, so a configured fallback is not a remote kill switch. Follow the SDK's readiness and shutdown patterns for the runtime.
 
 ## Verify and hand off
 
-Verify both feature branches and fallback behavior with tests appropriate to the change. Run type checks and review generated output. If remote read access is available, inspect drift for the explicit project and environment before proposing synchronization. Do not invent project IDs, credentials, or successful remote operations.
+Verify both feature branches and fallback behavior with tests appropriate to the change. Run type checks and review generated output. If remote read access is available, inspect drift before proposing synchronization. Use `shipd diff --all-environments --project <project>` for changes spanning environments when the CLI and project-wide read access support it. Use `--env <environment>` for a scoped review. Resolve flag environment slugs from the project because they may differ from deployment environment names.
 
 Report the flag key, config and evaluation locations, fallback behavior, validation, and whether the flag exists only locally, is saved remotely, is a draft, is pending approval, or is published. Include the remaining activation step. Do not imply that merging or deploying code activates a flag.
 
-For synchronization semantics: https://docs.useshipd.com/config-as-code/sync. Definition changes affect all environments; environment fallthrough and targeting require separate attention.
+Definition changes affect every environment. Each push applies targeting to the selected environment, where code-owned targeting can publish immediately when policy allows. See the [sync guide](https://docs.useshipd.com/config-as-code/sync) for publication and conflict behavior.
