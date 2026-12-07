@@ -1,0 +1,35 @@
+name: Published packages smoke test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version: "24"
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: "1.23.x"
+          cache: false
+      - name: Smoke-test candidate install
+        if: github.event_name == 'pull_request' || github.repository != 'alasti-company/shipd-skills'
+        run: node tests/smoke.mjs
+      - name: Smoke-test public install
+        if: github.event_name == 'push' && github.repository == 'alasti-company/shipd-skills'
+        run: node tests/smoke.mjs --public
