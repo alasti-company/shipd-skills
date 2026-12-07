@@ -1,0 +1,22 @@
+skills/shipd-feature-flags/SKILL.md
+  s_96be23a26fd1e6::t_01aaae64d8cfb5 41
+tests/smoke.mjs
+  s_96be23a26fd1e6::t_71a47a3dafa0fe 145-146
+  s_96be23a26fd1e6::t_01aaae64d8cfb5 138-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "13cc28c721a63692f909b555ce51c66eee3aa3f7",
+  "prompts": {},
+  "sessions": {
+    "s_96be23a26fd1e6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f60-64c6-77e0-8703-c60776de7ba0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Kourosh Alasti <coding@kouroshalasti.com>"
+    }
+  }
+}
