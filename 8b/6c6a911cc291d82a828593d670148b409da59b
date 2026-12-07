@@ -1,0 +1,34 @@
+tests/evaluate.test.ts
+  s_d3e800c1522640::t_20387e9d3dd0b6 1-8,10-28,43-58
+  s_d3e800c1522640::t_bc4d68b5fea72e 9
+  s_d3e800c1522640::t_5a03b43259f6dc 29-42,59-98
+skills/shipd-feature-flags/SKILL.md
+  s_d3e800c1522640::t_9217b0bd4e050b 57
+  s_d3e800c1522640::t_7858d7aeec342f 14-23,41-56,58-63,67-69,71-72
+  s_d3e800c1522640::t_5444d047562d02 76
+  s_d3e800c1522640::t_bc4d68b5fea72e 27
+tests/smoke.mjs
+  s_d3e800c1522640::t_bc4d68b5fea72e 23-25
+  s_d3e800c1522640::t_20387e9d3dd0b6 1-18,21-22,26-40,43-59,64-67,77-80,90-91,95-98,107-111,118-123,135-141,145-153,156-157,161-163
+  s_d3e800c1522640::t_5a03b43259f6dc 60-63,68-76,81-89,92-94,112-117,124-134,142-144,154-155,158-160
+  s_d3e800c1522640::t_1e7750a0a8167c 100-101
+  s_d3e800c1522640::t_92ec9f87dc7fc3 19-20,41-42,99,102-106
+.github/workflows/skills-smoke.yml
+  s_d3e800c1522640::t_d10dedd763408c 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "8b6c6a911cc291d82a828593d670148b409da59b",
+  "prompts": {},
+  "sessions": {
+    "s_d3e800c1522640": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f61-a6a9-7953-bf84-1e499542da0a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Kourosh Alasti <coding@kouroshalasti.com>"
+    }
+  }
+}
