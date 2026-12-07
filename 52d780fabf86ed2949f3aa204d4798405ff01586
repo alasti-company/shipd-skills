@@ -1,0 +1,25 @@
+skills/shipd-rollout/SKILL.md
+  s_d304c865bddd5d::t_e9e28e28428c1d 3,12,22,26,36
+  s_d304c865bddd5d::t_9770d0d74876b6 20
+skills/shipd-ci/SKILL.md
+  s_d304c865bddd5d::t_e9e28e28428c1d 12,16-18,20
+skills/shipd-feature-flags/SKILL.md
+  s_d304c865bddd5d::t_9770d0d74876b6 34
+  s_d304c865bddd5d::t_e9e28e28428c1d 35,42,46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "52d780fabf86ed2949f3aa204d4798405ff01586",
+  "prompts": {},
+  "sessions": {
+    "s_d304c865bddd5d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24565-0219-7d81-a056-97d96974ae0f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Kourosh Alasti <coding@kouroshalasti.com>"
+    }
+  }
+}
