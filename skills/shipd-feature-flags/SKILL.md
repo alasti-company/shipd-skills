@@ -38,7 +38,7 @@ export default defineFlags({
 });
 ```
 
-For Go, install the public module with `go get github.com/alasti-company/shipd-go`. Export `Config` in a self-contained `shipd.config.go` within the Go module.
+For Go, install the public module with `go get github.com/alasti-company/shipd-go`. Export `Config` in a self-contained `shipd.config.go` within the Go module. The example uses `package main` for a main package. In an existing directory, use the package name declared by its Go source files.
 
 ```go
 package main

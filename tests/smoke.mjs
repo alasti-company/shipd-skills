@@ -135,13 +135,15 @@ try {
   ]);
   run(ts, process.execPath, ["--test", "evaluate.test.ts"]);
 
-  writeFileSync(join(go, "shipd.config.go"), codeBlock(feature, "go"));
+  const goConfig = codeBlock(feature, "go");
+  assert.match(goConfig, /^package main$/m);
+  writeFileSync(join(go, "shipd.config.go"), goConfig.replace(/^package main$/m, "package checkout"));
   run(go, "go", ["mod", "init", "example.com/checkout"]);
   run(go, "go", ["get", "github.com/alasti-company/shipd-go@latest"]);
   run(go, generate[0], generate.slice(1));
   writeFileSync(
-    join(go, "main.go"),
-    `package main
+    join(go, "checkout.go"),
+    `package checkout
 
 import (
   "example.com/checkout/internal/flags"
@@ -149,8 +151,6 @@ import (
 )
 
 var _ func(*shipd.Client, shipd.EvaluationContext) bool = flags.NewCheckout
-
-func main() {}
 `,
   );
   run(go, "go", ["mod", "tidy"]);
